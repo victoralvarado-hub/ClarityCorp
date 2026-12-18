@@ -1,0 +1,41 @@
+import { Component } from '@angular/core';
+import { IonicPage, NavController, NavParams } from 'ionic-angular';
+
+import { GenericModel as Empresa } from '../../models/core';
+import { Empresas } from '../../providers/providers';
+
+@IonicPage()
+@Component({
+  selector: 'page-search',
+  templateUrl: 'search.html'
+})
+export class SearchPage {
+
+  currentItems: any = [];
+
+  constructor(public navCtrl: NavController, public navParams: NavParams, public empresas: Empresas) { }
+
+  /**
+   * Perform a service for the proper items.
+   */
+  getItems(ev) {
+    let val = ev.target.value;
+    if (!val || !val.trim()) {
+      this.currentItems = [];
+      return;
+    }
+    this.currentItems = this.empresas.query({
+      name: val
+    });
+  }
+
+  /**
+   * Navigate to the detail page for this item.
+   */
+  openItem(empresa: Empresa) {
+    this.navCtrl.push('ItemDetailPage', {
+      item: empresa
+    });
+  }
+
+}

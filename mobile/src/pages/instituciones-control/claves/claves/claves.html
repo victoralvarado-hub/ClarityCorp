@@ -1,0 +1,54 @@
+<ion-header>
+
+  <ion-navbar>
+    <ion-title>{{ 'CLAVES_TITLE' | translate }}</ion-title>
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-buttons end>
+      <button ion-button icon-only (click)="addClave()">
+        <ion-icon name="add"></ion-icon>
+      </button>
+    </ion-buttons>
+  </ion-navbar>
+
+</ion-header>
+
+<ion-content>
+
+  <ion-item>
+    <ion-label color="dark">{{ 'INSTITUCION_CONTROL' | translate }}</ion-label>
+    <ion-select interface="popover">
+      <ion-option *ngFor="let tipo of catalogo_institucionesControl" [value]="tipo.siglas">{{tipo.siglas}}</ion-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-searchbar (ionInput)="getItems($event)" placeholder="{{ 'BUSCAR' | translate }}"></ion-searchbar>
+  <ion-list>
+    <ion-item-sliding *ngFor="let clave of currentClaves">
+      <ion-item>
+        <!--<ion-avatar item-start>
+          <img [src]="item.profilePic" />
+        </ion-avatar>-->
+        <ion-icon name="pricetags" [color]="SetColorInstitucion(clave.institucion_siglas)" item-end></ion-icon>
+        <h2>{{clave.nombre_empresa}}</h2>
+        <p>Usuario:{{clave.usuario}}</p>
+        <p>Clave:{{clave.clave}}</p>
+        <ion-note item-end [color]="SetColorInstitucion(clave.institucion_siglas)">{{clave.institucion_siglas}}</ion-note>
+        <button ion-button clear item-end (click)="copyTextToClipboard(clave.usuario)">Copiar<br/>Usuario</button>
+        <button ion-button clear item-end (click)="copyTextToClipboard(clave.clave)">Copiar<br/>Clave</button>
+
+      </ion-item>
+      <ion-item-options>
+        <button ion-button color="secondary" (click)="editarItem(empresa)">
+          <ion-icon name="create"></ion-icon>
+          {{ 'EDITAR_BUTTON' | translate }}
+        </button>
+        <button ion-button color="danger" (click)="deleteItem(empresa)">
+          <ion-icon name="close-circle"></ion-icon>
+          {{ 'DELETE_BUTTON' | translate }}
+        </button>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+</ion-content>

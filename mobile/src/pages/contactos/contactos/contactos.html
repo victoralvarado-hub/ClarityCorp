@@ -1,0 +1,59 @@
+<ion-header>
+
+  <ion-navbar>
+    <ion-title>{{ 'CONTACTOS_TITLE' | translate }}</ion-title>
+    <ion-buttons end>
+      <button ion-button icon-only (click)="addContacto()">
+        {{ 'NUEVO' | translate }}
+        <ion-icon name="add"></ion-icon>
+      </button>
+      <button ion-button icon-only (click)="cancel()">
+        <ion-icon name="close-circle"></ion-icon>
+      </button>
+    </ion-buttons>
+  </ion-navbar>
+
+</ion-header>
+
+<ion-item>
+  <ion-list>
+    <ion-item-sliding *ngFor="let contacto of currentContactos">
+      <button ion-item (click)="openItem(contacto)">
+        <!--<ion-avatar item-start>
+          <img [src]="item.profilePic" />
+        </ion-avatar>-->
+        <h2>{{contacto.nombre}}</h2>
+        <p>{{contacto.identificacion}}</p>
+        <!--<ion-note item-end *ngIf="empresa.nombre">{{empresa.nombre}}</ion-note>-->
+      </button>
+      <ion-item-options>
+        <button ion-button color="danger" (click)="deleteItem(contacto)">
+          {{ 'DELETE_BUTTON' | translate }}
+        </button>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+</ion-item>
+
+<ion-content>
+  <ion-searchbar (ionInput)="getItems($event)" placeholder="{{ 'BUSCAR' | translate }}" autocomplete="on"></ion-searchbar>
+  <ion-list>
+    <ion-item-sliding *ngFor="let contacto of currentContactos">
+      <button ion-item (click)="openItem(contacto)">
+        <!--<ion-avatar item-start>
+          <img [src]="item.profilePic" />
+        </ion-avatar>-->
+        <ion-icon name="person" color="primary" item-start></ion-icon>
+        <h2>{{contacto.nombre1}} {{contacto.apellido1}}</h2>
+        <h3>{{contacto.tipo_identificacion}}:{{contacto.identificacion}}</h3>
+        <p>{{contacto.emails}}</p>
+        <p>Cel:{{contacto.celular}}<p>
+      </button>
+      <ion-item-options>
+        <button ion-button color="danger" (click)="deleteItem(contacto)">
+          {{ 'DELETE_BUTTON' | translate }}
+        </button>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+</ion-content>

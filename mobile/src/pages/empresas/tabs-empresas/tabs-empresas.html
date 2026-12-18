@@ -1,0 +1,8 @@
+<ion-tabs color="primary" selectedIndex="0">
+<!--  <ion-tab [root]="tab.root" [tabTitle]="tab.tabTitle" tabIcon="home" *ngFor="let tab of tabs"></ion-tab>
+  <!--<ion-tab [root]="tab2Root" [tabTitle]="tab2Title" tabIcon="search"></ion-tab>-->
+  <!--<ion-tab [root]="tab3Root" [tabTitle]="tab3Title" tabIcon="cog"></ion-tab>-->
+<!--</ion-tabs>-->
+<ion-tabs>
+  <ion-tab *ngFor="let tab of tabs" [rootParams]="tab.datos_empresa" [root]="tab.root" [tabTitle]="tab.tabTitle" [tabIcon]="tab.tabIcon"></ion-tab>
+</ion-tabs>

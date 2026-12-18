@@ -1,0 +1,39 @@
+<ion-header>
+
+  <ion-navbar>
+    <ion-title>{{ empresa.nombre }}</ion-title>
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-buttons end>
+      <button ion-button icon-only (click)="consulta('opcion')">
+        <ion-icon name="add"></ion-icon>
+      </button>
+    </ion-buttons>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content>
+  <ion-list>
+    <ion-item detail-none *ngFor="let opcion of opciones">
+      <button detail-none (click)="expandItem(opcion)" ion-item >
+        <h2>{{opcion.titulo}}</h2>
+      </button>
+      <expandable [expandHeight]="opcion.expandHeight" [expanded]="opcion.expanded">
+        <ion-list>
+          <div *ngFor="let item of items_opciones">
+            <button ion-item *ngIf="(opcion.titulo == item.padre)" (click)="consulta(item)">
+              <!--<ion-avatar item-start>
+               <img [src]="item.profilePic" />
+             </ion-avatar>-->
+             <ion-icon name="person" color="primary" item-start></ion-icon>
+             <h2>{{item.titulo}}</h2>
+           </button>
+         </div>
+        </ion-list>
+      </expandable>
+    </ion-item>
+   </ion-list>
+</ion-content>

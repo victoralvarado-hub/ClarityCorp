@@ -1,0 +1,40 @@
+<ion-header>
+
+  <ion-navbar>
+    <ion-title>{{ item.titulo }}</ion-title>  
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content>
+  <div class="item-profile" text-center #profilePic [style.background-image]="'url(' + item.nombre + ')'">
+  </div>
+
+  <ion-item>
+    <ion-label>Periodo:</ion-label>
+    <ion-datetime displayFormat="MMM YYYY" [(ngModel)]="event.timeStarts" doneText="OK" cancelText="Cancelar"></ion-datetime>
+  </ion-item>
+  <ion-item>
+    <button ion-button color="primary" block  (click)="done()">Consultar</button>
+  </ion-item>
+  <ion-item>
+    <ion-list>
+      <ion-item-sliding *ngFor="let contacto of currentContactos">
+        <button ion-item (click)="openItem(contacto)">
+          <ion-icon name="person" color="primary" item-start></ion-icon>
+          <h2>{{contacto.nombre1}} {{contacto.apellido1}}</h2>
+          <h3>{{contacto.identificacion}}</h3>
+          <p>{{contacto.emails}}</p>
+          <p>Cel:{{contacto.celular}}<p>
+        </button>
+        <ion-item-options>
+          <button ion-button color="danger" (click)="deleteItem(contacto)">
+            {{ 'DELETE_BUTTON' | translate }}
+          </button>
+        </ion-item-options>
+      </ion-item-sliding>
+    </ion-list>
+  </ion-item>
+
+</ion-content>

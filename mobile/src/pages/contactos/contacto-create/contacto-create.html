@@ -1,0 +1,99 @@
+<ion-header>
+
+  <ion-navbar>
+    <ion-title>{{ 'NUEVO_CONTACTO_TITLE' | translate }}</ion-title>
+    <!--<ion-buttons start>
+      <button ion-button (click)="cancel()">
+        <span color="primary" showWhen="ios">
+          {{ 'CANCEL_BUTTON' | translate }}
+        </span>
+        <ion-icon name="md-close" showWhen="core,android,windows"></ion-icon>
+      </button>
+    </ion-buttons>-->
+    <!--<ion-buttons end>
+      <button ion-button (click)="done()" [disabled]="!isReadyToSave" strong>
+        <ion-label >{{ 'NOMBRE' | translate }}</ion-label>
+        <span color="primary" showWhen="ios">
+          {{ 'DONE_BUTTON' | translate }}
+        </span>
+        <ion-icon name="md-checkmark" showWhen="core,android,windows"></ion-icon>
+      </button>
+    </ion-buttons>-->
+    <ion-buttons end>
+      <button ion-button icon-only (click)="cancel()">
+        <ion-icon name="close-circle"></ion-icon>
+      </button>
+    </ion-buttons>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content>
+  <form *ngIf="form" [formGroup]="form">
+    <!--<input type="file" #fileInput style="visibility: hidden; height: 0px" name="files[]" (change)="processWebImage($event)" />
+    <div class="profile-image-wrapper" (click)="getPicture()">
+      <div class="profile-image-placeholder" *ngIf="!this.form.controls.profilePic.value">
+        <ion-icon name="add"></ion-icon>
+        <div>
+          {{ 'ITEM_CREATE_CHOOSE_IMAGE' | translate }}
+        </div>
+      </div>
+      <div class="profile-image" [style.backgroundImage]="getProfileImageStyle()" *ngIf="this.form.controls.profilePic.value"></div>
+    </div>-->
+    <ion-list>
+      <ion-item>
+        <ion-label color="dark">{{ 'IDENTIFICACION' | translate }}</ion-label>
+        <ion-input type="number" formControlName="identificacion"></ion-input>
+        <!--<ion-input type="text" [(ngModel)]="account.username" name="username"></ion-input>-->
+        <!--<ion-input type="text" placeholder="{{ 'EMPRESA_IDENTIFICACION_PLACEHOLDER' | translate }}" formControlName="name"></ion-input>-->
+      </ion-item>
+      <ion-item>
+        <ion-label color="dark">{{ 'TIPO_IDENTIFICACION' | translate }}</ion-label>
+        <ion-select formControlName="tipo_identificacion" interface="popover">
+            <ion-option *ngFor="let tipo of catalogo_tipoIdentificacion" [value]="tipo.argumento">{{tipo.descripcion}}</ion-option>
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-label color="dark">{{ 'NOMBRE1' | translate }}</ion-label>
+        <ion-input type="text" formControlName="nombre1"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label color="dark">{{ 'NOMBRE2' | translate }}</ion-label>
+        <ion-input type="text" formControlName="nombre2"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label color="dark">{{ 'APELLIDO1' | translate }}</ion-label>
+        <ion-input type="text" formControlName="apellido1"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label color="dark">{{ 'APELLIDO2' | translate }}</ion-label>
+        <ion-input type="text" formControlName="apellido2"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label color="dark">{{ 'EMAILS' | translate }}</ion-label>
+        <ion-input type="email" formControlName="emails"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label color="dark">{{ 'CELULAR' | translate }}</ion-label>
+        <ion-input type="tel" formControlName="celular"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label color="dark">{{ 'TELEFONO1' | translate }}</ion-label>
+        <ion-input type="tel" formControlName="telefono1"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label color="dark">{{ 'TELEFONO2' | translate }}</ion-label>
+        <ion-input type="tel" formControlName="telefono2"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label color="dark">{{ 'DIRECCION' | translate }}</ion-label>
+        <ion-textarea formControlName="direccion"></ion-textarea>
+      </ion-item>
+
+      <div padding>
+        <button ion-button color="primary" block  (click)="done()">{{ 'REGISTRAR_CONTACTO' | translate }}</button>
+      </div>
+    </ion-list>
+  </form>
+</ion-content>

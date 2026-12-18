@@ -1,0 +1,14 @@
+{
+  "name": "ClaritycorpApp",
+  "app_id": "",
+  "type": "ionic-angular",
+  "integrations": {
+    "cordova": {}
+  },
+  "proxies": [
+    {
+      "path": "/endpoint",
+      "proxyUrl": "http://localhost:8000"
+    }
+  ]
+}
